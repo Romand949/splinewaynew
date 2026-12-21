@@ -1,0 +1,82 @@
+/* Desain ulang panel Media dan Efek (editor 2D) + timeline disembunyikan saat tab Media / Efek / Properti dibuka di HP.
+   Dimuat paling akhir. Token html[data-device]:not(#_) body #editor = html[data-device]:not(#_) body #editor, html[data-device=mobile]:not(#_) body #editor = versi HP. */
+
+/* ---------- kepala panel (Media dan Efek) ---------- */
+html[data-device]:not(#_) body #editor :is(#panel-media,#panel-efek)>.panel-head{position:sticky;top:0;z-index:3;height:46px;margin:-12px -12px 12px;padding:0 10px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#17191e;border-bottom:1px solid #262932;box-shadow:none}
+html[data-device]:not(#_) body #editor :is(#panel-media,#panel-efek)>.panel-head h3{margin:0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d5d9e2}
+html[data-device]:not(#_) body #editor .m-count{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:#262932;color:#9aa1af;font-size:10.5px;font-weight:700;letter-spacing:0;display:inline-grid;place-items:center}
+html[data-device]:not(#_) body #editor #btn-import{display:inline-flex!important;align-items:center;gap:6px;height:30px;min-height:30px;padding:0 13px 0 10px!important;border:0!important;border-radius:8px!important;background:var(--accent)!important;color:var(--accent-ink,#06121f)!important;box-shadow:none!important;font-size:12px!important;font-weight:700;line-height:1}
+html[data-device]:not(#_) body #editor #btn-import:not(:disabled):hover{filter:brightness(1.1)}
+html[data-device]:not(#_) body #editor #btn-import::before{--eu-s:13px}
+
+/* ---------- filter jenis media ---------- */
+html[data-device]:not(#_) body #editor .m-filter{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+html[data-device]:not(#_) body #editor .m-filter::-webkit-scrollbar{display:none}
+html[data-device]:not(#_) body #editor .m-filter[hidden]{display:none}
+html[data-device]:not(#_) body #editor .m-filter button{flex:none;height:28px;padding:0 11px;display:inline-flex;align-items:center;gap:5px;border:1px solid #2a2d36;border-radius:14px;background:#14161a;color:#9aa1af;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+html[data-device]:not(#_) body #editor .m-filter button:hover{border-color:#3a3e4a;color:#d5d9e2}
+html[data-device]:not(#_) body #editor .m-filter button b{font-weight:600;font-size:10.5px;opacity:.65}
+html[data-device]:not(#_) body #editor .m-filter button.on{background:color-mix(in srgb,var(--accent) 16%,#14161a);border-color:color-mix(in srgb,var(--accent) 55%,#2a2d36);color:var(--accent)}
+
+/* ---------- daftar media: kisi kartu, bukan baris ---------- */
+html[data-device]:not(#_) body #editor #media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;align-items:start}
+html[data-device]:not(#_) body #editor #media-list>.m-empty,html[data-device]:not(#_) body #editor #media-list>.m-none{grid-column:1/-1}
+html[data-device]:not(#_) body #editor .media-item{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0;overflow:hidden;border:1px solid #262932;border-radius:10px;background:#16181d;cursor:grab;transition:border-color .15s,transform .15s}
+html[data-device]:not(#_) body #editor .media-item:hover{border-color:color-mix(in srgb,var(--accent) 60%,#262932)}
+html[data-device]:not(#_) body #editor .media-item:active{cursor:grabbing}
+html[data-device]:not(#_) body #editor .m-thumb{position:relative;width:100%;height:auto;aspect-ratio:16/10;border-radius:0;background:#0c0d0f;display:grid;place-items:center;overflow:hidden;color:#6f7582}
+html[data-device]:not(#_) body #editor .m-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+html[data-device]:not(#_) body #editor .m-thumb.is-audio{background:linear-gradient(135deg,#1e2a44,#2a1f44);color:#9db8ff}
+html[data-device]:not(#_) body #editor .m-thumb .m-big{width:30%;max-width:34px;aspect-ratio:1}
+html[data-device]:not(#_) body #editor .m-ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-device]:not(#_) body #editor .m-ico.f{fill:currentColor;stroke:none}
+html[data-device]:not(#_) body #editor .m-badge{position:absolute;left:5px;bottom:5px;height:17px;padding:0 6px;display:inline-flex;align-items:center;gap:4px;border-radius:5px;background:rgba(8,9,11,.72);color:#e9ecf2;font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1;pointer-events:none}
+html[data-device]:not(#_) body #editor .m-badge .m-ico{width:10px;height:10px;flex:none}
+html[data-device]:not(#_) body #editor .media-item .btn{margin:0}
+html[data-device]:not(#_) body #editor .media-item .m-add{position:absolute;right:5px;bottom:5px;width:26px;height:26px;min-height:26px;padding:0!important;display:grid;place-items:center;border:0!important;border-radius:50%!important;background:var(--accent)!important;color:var(--accent-ink,#06121f)!important;font-size:17px!important;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.45)!important}
+html[data-device]:not(#_) body #editor .media-item .m-rm{position:absolute;right:5px;top:5px;width:22px;height:22px;min-height:22px;padding:0!important;display:grid;place-items:center;border:0!important;border-radius:50%!important;background:rgba(8,9,11,.7)!important;color:#c9ced8!important;font-size:11px!important;line-height:1;opacity:.85}
+html[data-device]:not(#_) body #editor .media-item .m-rm:hover{background:#d64545!important;color:#fff!important;opacity:1}
+html[data-device]:not(#_) body #editor .m-info{min-width:0;padding:6px 8px 7px}
+html[data-device]:not(#_) body #editor .m-info b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11.5px;font-weight:600;color:#e4e6eb}
+html[data-device]:not(#_) body #editor .m-info small{display:block;margin-top:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;color:#7d8391}
+@media(hover:hover){
+  html[data-device]:not(#_) body #editor .media-item .m-rm{opacity:0}
+  html[data-device]:not(#_) body #editor .media-item:hover .m-rm{opacity:.9}
+}
+
+/* ---------- keadaan kosong = area impor ---------- */
+html[data-device]:not(#_) body #editor .m-empty{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:26px 14px;border:1.5px dashed #343846;border-radius:12px;background:#121418;color:#9aa1af;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s}
+html[data-device]:not(#_) body #editor .m-empty:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,#121418)}
+html[data-device]:not(#_) body #editor .m-empty-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,#121418);color:var(--accent)}
+html[data-device]:not(#_) body #editor .m-empty-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-device]:not(#_) body #editor .m-empty b{font-size:13px;font-weight:700;color:#e4e6eb}
+html[data-device]:not(#_) body #editor .m-empty small{font-size:11px;line-height:1.5;color:#7d8391}
+html[data-device]:not(#_) body #editor .m-none{margin:6px 0;padding:14px 10px;text-align:center;font-size:11.5px;color:#6f7582;border:1px dashed #30333c;border-radius:8px}
+html[data-device]:not(#_) body #editor #panel-media.drop{outline:2px dashed var(--accent);outline-offset:-6px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+
+/* ---------- panel Efek: lebih rapat ---------- */
+html[data-device]:not(#_) body #editor #fx-close{height:28px;padding:0 11px!important;border-radius:8px!important;border:1px solid #2f323c!important;background:#20232a!important;color:#c9ced8!important;font-size:11.5px!important;font-weight:600}
+html[data-device]:not(#_) body #editor #fx-close:hover{border-color:var(--accent)!important;color:#fff!important}
+html[data-device]:not(#_) body #editor #fx-cats{display:flex;gap:2px;margin:0 0 10px;padding:3px;border-radius:10px;background:#0f1013;border:1px solid #23262d}
+html[data-device]:not(#_) body #editor #fx-cats .btn{flex:1;height:30px;min-height:30px;padding:0 6px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#8b93a3!important;box-shadow:none!important;font-size:12px!important;font-weight:600}
+html[data-device]:not(#_) body #editor #fx-cats .btn.on{background:#2a2d36!important;color:#fff!important}
+html[data-device]:not(#_) body #editor #fx-search{height:36px;margin:0 0 10px;padding:0 12px 0 34px;border:1px solid #2b2e36;border-radius:10px;background:#0c0d0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d8391' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E") 11px center/16px no-repeat;color:#e4e6eb;font-size:13px}
+html[data-device]:not(#_) body #editor #fx-search:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+html[data-device]:not(#_) body #editor #fx-note{margin:0 0 10px;font-size:10.5px;line-height:1.5;color:#6f7582}
+html[data-device]:not(#_) body #editor .fx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}
+html[data-device]:not(#_) body #editor .fx-card{gap:0;padding:0 0 7px;border-radius:10px;border-color:#262932;background:#16181d}
+html[data-device]:not(#_) body #editor .fx-card:hover,html[data-device]:not(#_) body #editor .fx-card:focus-visible{border-color:color-mix(in srgb,var(--accent) 60%,#262932)}
+html[data-device]:not(#_) body #editor .fx-card b{padding:6px 8px 0;font-size:11.5px;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html[data-device]:not(#_) body #editor .fx-card small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;padding:1px 8px 0;font-size:10px;line-height:1.35;color:#7d8391}
+html[data-device]:not(#_) body #editor .fx-tag{left:5px;top:5px;font-size:9px;line-height:1.6;padding:0 5px;border-radius:4px;background:rgba(8,9,11,.7)}
+html[data-device]:not(#_) body #editor .fx-add{right:5px;top:5px;width:20px;height:20px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+
+/* ---------- HP: tab Media / Efek / Properti menyembunyikan timeline, panel mengisi ruangnya ---------- */
+html[data-device=mobile]:not(#_) body #editor:is([data-tab=media],[data-tab=props],[data-tab=efek]) .timeline{display:none!important}
+html[data-device=mobile]:not(#_) body #editor[data-tab=media] #panel-media,html[data-device=mobile]:not(#_) body #editor[data-tab=props] #panel-props,html[data-device=mobile]:not(#_) body #editor[data-tab=efek] #panel-efek{flex:1.5 1 0!important;height:auto!important;min-height:0}
+html[data-device=mobile]:not(#_) body #editor:is([data-tab=media],[data-tab=props],[data-tab=efek]) #panel-preview{flex:1 1 0;min-height:24dvh}
+html[data-device=mobile]:not(#_) body #editor #media-list{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+html[data-device=mobile]:not(#_) body #editor .fx-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+html[data-device=mobile]:not(#_) body #editor .fx-card small{display:none}
+html[data-device=mobile]:not(#_) body #editor #fx-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[data-device=mobile]:not(#_) body #editor .media-item .m-rm{opacity:.85}

@@ -1,0 +1,11 @@
+/* Pin Tarik (js/pinwarp.js): tombol "Pin" di pojok preview dan canvas bulatan. Hanya tampilan. */
+#pv-pin{position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;touch-action:none;background:transparent;pointer-events:none;display:none}
+#pv-pin.on{display:block;pointer-events:auto;cursor:crosshair}
+.pw-fab{position:absolute;left:10px;bottom:10px;z-index:7;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 10px;border-radius:19px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(18,20,28,.82);color:#fff;font:600 13px/1 system-ui,sans-serif;cursor:pointer;
+  transition:transform var(--kn-t,.4s) var(--kn-spring,cubic-bezier(.34,1.56,.64,1)),background-color .18s,border-color .18s}
+.pw-fab[hidden]{display:none}
+.pw-fab span{display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent,#7c5cff);font-size:0;box-sizing:border-box}
+.pw-fab:active{transform:scale(.9)}
+.pw-fab.on{background:var(--accent,#7c5cff);border-color:#fff}
+.pw-fab.on span{border-color:#fff;background:var(--accent,#7c5cff)}

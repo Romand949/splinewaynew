@@ -1,0 +1,94 @@
+/* KENYAL v1: animasi pegas (spring) di SELURUH tampilan, dan dijaga supaya tidak bikin lag.
+   Dimuat paling akhir (index.html; js/mobile-pro.js menjaganya tetap di akhir <head>), jadi menimpa lapisan CSS lama. Hanya tampilan: ID, struktur, logika tidak diubah.
+   Aturan anti-lag:
+     - yang dianimasikan HANYA transform dan opacity (jalan di GPU, tidak memicu layout ulang), tanpa blur / backdrop-filter / bayangan yang beranimasi;
+     - tidak menyentuh timeline, clip, playhead, kanvas preview, slider, dan area seret (tetap langsung mengikuti jari);
+     - js/kenyal.js memantau fps: kalau perangkat mulai patah-patah, tampilan otomatis pindah ke mode ringan (html.kn-lite) tanpa pantulan dan tanpa animasi berurutan;
+     - mati otomatis jika perangkat meminta "kurangi gerakan". */
+:root{
+  --kn-spring:cubic-bezier(.34,1.56,.64,1);
+  --kn-out:cubic-bezier(.22,1,.36,1);
+  --kn-t:.5s;
+}
+@supports (transition-timing-function:linear(0,1)){
+  :root{--kn-spring:linear(0,0.048,0.168,0.327,0.499,0.664,0.809,0.927,1.016,1.076,1.111,1.125,1.124,1.112,1.093,1.071,1.05,1.031,1.014,1.002,0.993,0.987,0.985,0.984,0.985,0.987,1)}
+}
+
+/* ===== Tekan: mengecil cepat, lepas = memantul kembali seperti karet ===== */
+:is(button,.btn,[role=button],summary,.card,.hr-main,.hr-sm,.tp-card,.tp-slot,.s3-chip,.s3-tpl,.mtabs button,.stk-grid button,.hx-pan>*,.fx-card,.fxl-card,.mp-ic):not(:disabled):not([data-kn=off]):not(.kn-x){
+  transition:transform var(--kn-t) var(--kn-spring),background-color .18s,border-color .18s,color .18s,opacity .18s,box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+:is(button,.btn,[role=button],summary,.s3-chip,.mtabs button,.stk-grid button,.mp-ic):not(:disabled):not([data-kn=off]):not(.kn-x):active{
+  transform:scale(.9);
+  transition:transform .09s var(--kn-out),background-color .18s,border-color .18s,color .18s,opacity .18s,box-shadow .2s;
+}
+:is(.card,.hr-main,.hr-sm,.tp-card,.tp-slot,.s3-tpl,.fx-card,.fxl-card,.hx-pan>*):not([data-kn=off]):not(.kn-x):active{
+  transform:scale(.96);
+  transition:transform .09s var(--kn-out),background-color .18s,border-color .18s,color .18s,opacity .18s,box-shadow .2s;
+}
+/* pantulan kecil saat tombol dilepas / dipilih (kelas dipasang kenyal.js, dilepas otomatis setelah selesai) */
+@keyframes kn-bounce{0%{transform:scale(.9)}100%{transform:none}}
+.kn-bounce{animation:kn-bounce var(--kn-t) var(--kn-spring)}
+/* kotak centang dan tombol radio ikut kenyal */
+input[type=checkbox],input[type=radio]{transition:transform .4s var(--kn-spring)}
+input[type=checkbox]:active,input[type=radio]:active{transform:scale(.78)}
+
+/* ===== Muncul: pegas dari bawah / membesar ===== */
+@keyframes kn-pop{0%{opacity:0;transform:translateY(24px) scale(.88)}100%{opacity:1;transform:none}}
+@keyframes kn-rise{0%{opacity:0;transform:translateY(28px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes kn-sheet{0%{opacity:0;transform:translateY(56px)}100%{opacity:1;transform:none}}
+@keyframes kn-fade{from{opacity:0}to{opacity:1}}
+dialog[open]{animation:kn-pop .55s var(--kn-spring)}
+dialog[open]::backdrop{animation:kn-fade .25s var(--kn-out)}
+.hx-pan{animation:kn-sheet .55s var(--kn-spring)!important}
+.view:not([hidden]){animation:kn-fade .3s var(--kn-out) backwards}
+#editor[data-tab=media] #panel-media,#editor[data-tab=props] #panel-props{animation:kn-rise .5s var(--kn-spring) backwards}
+
+/* kartu, jalan pintas, dan daftar muncul berurutan (delay kecil, total di bawah 0,45 dtk) */
+.hr-hi{animation:kn-rise .6s var(--kn-spring) backwards}
+.hr-main{animation:kn-rise .65s var(--kn-spring) .04s backwards}
+.hr-sm{animation:kn-rise .65s var(--kn-spring) backwards}
+.hr-go>.hr-sm:nth-of-type(2){animation-delay:.08s}
+.hr-go>.hr-sm:nth-of-type(3){animation-delay:.12s}
+.hr-go>.hr-sm:nth-of-type(4){animation-delay:.16s}
+#home .card,.project-grid>.card{animation:kn-rise .6s var(--kn-spring) backwards}
+.project-grid>.card:nth-child(1){animation-delay:.03s}
+.project-grid>.card:nth-child(2){animation-delay:.07s}
+.project-grid>.card:nth-child(3){animation-delay:.11s}
+.project-grid>.card:nth-child(4){animation-delay:.15s}
+.project-grid>.card:nth-child(5){animation-delay:.19s}
+.project-grid>.card:nth-child(6){animation-delay:.23s}
+.project-grid>.card:nth-child(n+7){animation-delay:.27s}
+.fx-grid>*,.media-list>*,.stk-grid>*{animation:kn-rise .5s var(--kn-spring) backwards}
+.fx-grid>*:nth-child(-n+12),.media-list>*:nth-child(-n+12),.stk-grid>*:nth-child(-n+12){animation-delay:calc(var(--kn-i,0)*28ms)}
+.fx-grid>*:nth-child(n+13),.media-list>*:nth-child(n+13),.stk-grid>*:nth-child(n+13){animation:none}
+.fx-grid>:nth-child(1),.media-list>:nth-child(1),.stk-grid>:nth-child(1){--kn-i:0}
+.fx-grid>:nth-child(2),.media-list>:nth-child(2),.stk-grid>:nth-child(2){--kn-i:1}
+.fx-grid>:nth-child(3),.media-list>:nth-child(3),.stk-grid>:nth-child(3){--kn-i:2}
+.fx-grid>:nth-child(4),.media-list>:nth-child(4),.stk-grid>:nth-child(4){--kn-i:3}
+.fx-grid>:nth-child(5),.media-list>:nth-child(5),.stk-grid>:nth-child(5){--kn-i:4}
+.fx-grid>:nth-child(6),.media-list>:nth-child(6),.stk-grid>:nth-child(6){--kn-i:5}
+.fx-grid>:nth-child(7),.media-list>:nth-child(7),.stk-grid>:nth-child(7){--kn-i:6}
+.fx-grid>:nth-child(8),.media-list>:nth-child(8),.stk-grid>:nth-child(8){--kn-i:7}
+.fx-grid>:nth-child(9),.media-list>:nth-child(9),.stk-grid>:nth-child(9){--kn-i:8}
+.fx-grid>:nth-child(10),.media-list>:nth-child(10),.stk-grid>:nth-child(10){--kn-i:9}
+.fx-grid>:nth-child(11),.media-list>:nth-child(11),.stk-grid>:nth-child(11){--kn-i:10}
+.fx-grid>:nth-child(12),.media-list>:nth-child(12),.stk-grid>:nth-child(12){--kn-i:11}
+
+/* notifikasi: meluncur naik dengan pantulan */
+.toast{transform:translateX(-50%) translateY(28px) scale(.9);transition:opacity .25s var(--kn-out),transform .6s var(--kn-spring)}
+.toast.show{transform:translateX(-50%) translateY(0) scale(1)}
+
+/* ===== Yang sengaja TIDAK dianimasikan (tetap langsung mengikuti jari) ===== */
+#timeline :is(button,.btn,[role=button],.card):active,#tl-content :active,.tl-scroll :active,#preview-wrap :is(button):not(.pw-fab):active{transform:none}
+
+/* ===== Mode ringan (otomatis dari kenyal.js saat perangkat patah-patah): tanpa pantulan dan tanpa animasi berurutan ===== */
+html.kn-lite{--kn-spring:cubic-bezier(.22,1,.36,1);--kn-t:.22s}
+html.kn-lite :is(.card,.hr-main,.hr-sm,.hr-hi,.fx-grid>*,.media-list>*,.stk-grid>*,.project-grid>.card){animation:none!important}
+html.kn-lite dialog[open],html.kn-lite .hx-pan{animation-duration:.2s!important}
+
+@media (prefers-reduced-motion:reduce){
+  :root{--kn-t:.01s}
+  .kn-bounce,dialog[open],.hx-pan,.hr-hi,.hr-main,.hr-sm,#home .card,.project-grid>.card,.fx-grid>*,.media-list>*,.stk-grid>*{animation:none!important}
+}

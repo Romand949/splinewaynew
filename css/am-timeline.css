@@ -1,0 +1,89 @@
+/* am-timeline.css (v1): timeline ala Alight Motion, dibuat lebih jelas. Hanya gaya, logika timeline tidak diubah.
+   Selektor "html body #editor" supaya menang atas tl-ae.css dan tl-big.css (yang dimuat belakangan lewat js). */
+html body #editor{--am-bg:#101217;--am-r1:#141821;--am-r2:#181d27;--am-sel:#1d2433;--am-ph:#fff;--am-acc:#2ee06f}
+html body #editor .timeline{background:var(--am-bg)}
+html body #editor .tl-scroll{background:var(--am-bg)}
+
+/* bilah transport: waktu berbentuk pil, tombol play besar */
+html body #editor .tl-tr{border-top:0;padding:8px 12px}
+html body #editor .tl-tr .time{background:#1b2030;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:.3px}
+html body #editor #tr-play{width:42px;height:42px;border-radius:50%;background:#fff;color:#0d0f14}
+html body #editor #tr-play:active{background:#d9dde6}
+
+/* penggaris: garis kecil di bawah, angka di atas */
+html body #editor .tl-row.tl-ruler{height:30px;background:#0c0e13;border-bottom:1px solid #222735}
+html body #editor .tick{border-left:0;line-height:20px;font-size:10.5px;color:#9aa3b5;padding-left:5px}
+html body #editor .tick::before{content:"";position:absolute;left:0;bottom:0;width:1px;height:9px;background:#566074}
+
+/* baris layer: selang-seling, baris layer terpilih disorot */
+html body #editor .tl-row{border-bottom:1px solid #1c212c}
+html body #editor .tl-row:not(.tl-ruler):nth-child(odd) .tl-lane{background:var(--am-r1)}
+html body #editor .tl-row:not(.tl-ruler):nth-child(even) .tl-lane{background:var(--am-r2)}
+html body #editor .tl-row:has(.clip.pri) .tl-lane{background:var(--am-sel)}
+html body #editor .tl-head{background:#0c0e13;box-shadow:3px 0 8px rgba(0,0,0,.45);border-left:3px solid #3a4152}
+html body #editor .tl-row:has(.clip.video) .tl-head{border-left-color:#2f6df0}
+html body #editor .tl-row:has(.clip.audio) .tl-head{border-left-color:#1fa97a}
+html body #editor .tl-row:has(.clip.image) .tl-head{border-left-color:#f5b82e}
+html body #editor .tl-row:has(.clip.text) .tl-head{border-left-color:#a64dff}
+html body #editor .tl-row:has(.clip.shape) .tl-head{border-left-color:#3cc8e8}
+html body #editor .tl-row:has(.clip.stk) .tl-head{border-left-color:#f0487a}
+html body #editor .tl-row:has(.clip.fx) .tl-head{border-left-color:#f2761b}
+
+/* bar layer: sudut bulat, warna bertingkat, tanpa garis-garis */
+html body #editor .clip{top:3px;bottom:3px;border-radius:9px;padding:0 10px 0 14px;font-weight:600;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%,rgba(0,0,0,.18));box-shadow:0 1px 3px rgba(0,0,0,.4)}
+html body #editor .clip.image,html body #editor .clip.shape{background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%,rgba(0,0,0,.12))}
+html body #editor .clip.locked{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.28) 0 5px,transparent 5px 10px)}
+html body #editor .clip.locked>span::after{content:" \1F512";font-size:10px}
+html body #editor .clip::after{content:none}
+
+/* clip terpilih: bingkai putih, pegangan trim berbentuk pil, lencana durasi */
+html body #editor .clip.sel{box-shadow:0 0 0 2px #fff,0 5px 16px rgba(0,0,0,.6)}
+html body #editor .clip.sel.pri{box-shadow:0 0 0 2.5px #fff,0 0 0 4px rgba(46,224,111,.55),0 5px 16px rgba(0,0,0,.6)}
+html body #editor .clip .h{width:14px;background:transparent}
+html body #editor .clip .h::after{content:"";position:absolute;top:50%;left:50%;width:3px;height:42%;margin:-21% 0 0 -1.5px;border-radius:2px;background:rgba(255,255,255,.55)}
+html body #editor .clip.sel .h{background:#fff}
+html body #editor .clip.sel .h::after{background:#2a3040}
+html body #editor .clip.sel .h.l{border-radius:9px 0 0 9px}
+html body #editor .clip.sel .h.r{border-radius:0 9px 9px 0}
+html body #editor .clip.pri::after{content:attr(data-d);position:absolute;right:18px;top:50%;transform:translateY(-50%);width:auto;height:auto;margin:0;padding:2px 7px;border-radius:999px;
+  background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;opacity:1;filter:none;pointer-events:none;-webkit-mask:none;mask:none}
+@container (max-width:84px){html body #editor .clip.pri::after{display:none}}
+
+/* keyframe: berlian emas */
+html body #editor .clip .kfm{background:#ffd24a;border:1.5px solid rgba(0,0,0,.65);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+html body #editor .clip .kfm:hover{background:#fff}
+
+/* playhead: garis putih, kepala bulat */
+html body #editor .playhead{width:2px;margin-left:-1px;background:var(--am-ph);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 8px rgba(255,255,255,.35)}
+html body #editor .playhead::after{top:-1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;clip-path:none;background:var(--am-ph);border:3px solid var(--am-acc);box-sizing:border-box}
+
+/* bilah alat bawah: ikon + tulisan kecil supaya jelas fungsinya */
+html body #editor .tl-bar{gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0c0e13}
+html body #editor .tl-bar .btn.ic-btn,html[data-device=pc] body #editor .tl-bar>.btn.ic-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:58px;min-width:58px;height:56px;min-height:56px;padding:0;border-radius:12px}
+html body #editor .tl-bar .btn.ic-btn .ti,html body #editor .tl-bar>.btn.ic-item .ti{width:22px;height:22px}
+html body #editor .tl-bar .btn[data-lb]::after{content:attr(data-lb);font-size:9.5px;line-height:1;font-weight:600;color:#9aa3b5;letter-spacing:.2px}
+html body #editor .tl-bar .btn.on[data-lb]::after,html body #editor .tl-bar .btn.open[data-lb]::after{color:inherit}
+html[data-device=pc] body #editor .tl-bar>.btn.ic-item>span{display:none}
+
+/* alat cepat (js/am-tools.js) */
+html body #editor #am-qt{order:0;flex:none;display:flex;gap:6px;padding:2px 10px 8px;overflow-x:auto;scrollbar-width:none;background:var(--am-bg)}
+html body #editor #am-qt::-webkit-scrollbar{display:none}
+html body #editor #am-qt button{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid #2a3142;background:#171c28;color:#d9dde6;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+html body #editor #am-qt button:active{background:#232a3b;border-color:var(--am-acc)}
+html body #editor #btn-am-rip{color:#ff8f8f}
+html body #editor #btn-am-mk{color:#ffd24a}
+/* penanda di penggaris */
+html body #editor .am-mk{position:absolute;top:0;bottom:0;width:18px;margin-left:-1px;cursor:pointer;z-index:3}
+html body #editor .am-mk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#ffd24a}
+html body #editor .am-mk::after{content:"";position:absolute;left:2px;top:1px;width:12px;height:9px;background:#ffd24a;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+/* clip pendek: pegangan trim menyempit supaya isi clip tetap kelihatan */
+html body #editor .clip .h{width:min(14px,24%)}
+html body #editor .clip.sel{box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.55)}
+html body #editor .clip.sel.pri{box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.55)}
+
+/* tools tambahan (js/am-tools2.js) */
+html body #editor #am-qt button.on{border-color:var(--am-acc);color:var(--am-acc)}
+html body #editor .clip.has-lbl{background-color:var(--lbl);color:#12151c;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.4)}
+html body #editor .clip.has-lbl.sel{box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.55)}
+html body #editor .am-loop{position:absolute;top:0;bottom:0;min-width:3px;background:rgba(46,224,111,.28);border-left:2px solid var(--am-acc);border-right:2px solid var(--am-acc);pointer-events:none;z-index:2}

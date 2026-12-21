@@ -1,0 +1,52 @@
+{
+  "presets": [
+    {
+      "id": "kilau-matcha",
+      "name": "Kilau Matcha 3 Foto",
+      "desc": "3 foto: fade-in, zoom-putar cermin, hentakan beat, flip, hue, fade putih",
+      "file": "kilau-matcha.apktemplate"
+    },
+    {
+      "id": "lirik-merah",
+      "name": "Lirik Merah Kinetik",
+      "desc": "Teks lirik 3D: blok merah, teks melingkar, retakan abu, fade hitam",
+      "file": "lirik-merah.apktemplate"
+    },
+    {
+      "id": "dentum-flip",
+      "name": "Dentum Flip 3 Foto",
+      "desc": "3 foto: fade-in gelap, push-in, zoom-whip, miring, flip sesuai beat, geser turun, fade hitam",
+      "file": "dentum-flip.apktemplate"
+    },
+    {
+      "id": "jatuh-hanyut",
+      "name": "Jatuh Hanyut 3 Foto",
+      "desc": "3 foto + lirik: fade-in, geser hanyut + goyang, mengecil lalu putar 360, zoom-in turun, pulse beat, pusaran blur putih, fade hitam",
+      "file": "jatuh-hanyut.apktemplate"
+    },
+    {
+      "id": "kamu-kasi-3-foto",
+      "name": "kamu yang kasi tinggal 3 foto",
+      "desc": "3 foto: kartu membulat di atas latar redup, getar halus, kartu pop miring, zoom-whip, flip sesuai beat, kartu menyusut, fade gelap",
+      "file": "kamu-kasi-3-foto.apktemplate"
+    },
+    {
+      "id": "stone-paradox",
+      "name": "Stone Paradox 1 Foto",
+      "desc": "1 foto orang + kartu kutipan bergetar halus, zoom-keluar ke judul, teks kinetik (kiri-ke-kanan, tilt, zoom), kedip putih, wash merah, fade hitam",
+      "file": "stone-paradox.apktemplate"
+    },
+    {
+      "id": "warp-plastic-hardtekk",
+      "name": "warp in plastic hardtekk",
+      "desc": "3 foto: fade-in gelap, getar vertikal, strobo antar foto, zoom-pulse beat, flip cepat, zoom-whip, fade gelap (gerakan diukur per frame, tanpa efek)",
+      "file": "warp-plastic-hardtekk.apktemplate"
+    },
+    {
+      "id": "montagem-buda-3-foto",
+      "name": "montagem buda 3 foto",
+      "desc": "3 foto di kartu 9:16 yang diam di tengah (proyek 9:16): foto di dalamnya zoom, putar, dan hentak sesuai beat, 3 adegan, latar blur, fade-in dan fade-out (gerakan diukur per frame, tanpa efek)",
+      "file": "montagem-buda-3-foto.apktemplate"
+    }
+  ]
+}

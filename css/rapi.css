@@ -1,0 +1,20 @@
+/* Satu warna aksen (hijau logo SplineWay) untuk semua layar dan dialog */
+html:root,html #editor,html #home,html dialog{--accent:#2fd68f;--accent-ink:#03170e;--r:10px}
+html body :is(.btn.primary,#hr-fab){background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:none}
+html body dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text)}
+html body dialog::backdrop{background:rgba(0,0,0,.65)}
+html body dialog h3{margin-top:0;font-size:19px}
+html body dialog .dlg-actions .btn{min-height:44px;border-radius:12px}
+html body dialog input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+html body .tp-card:is(:focus-visible,:hover){outline-color:var(--accent);border-color:var(--accent)}
+html body .tp-card:focus:not(:focus-visible){outline:none;border-color:transparent}
+html body .tp-cover{background:linear-gradient(160deg,#173c2e,#14161b)}
+html body .tp-cover i{color:var(--accent)}
+html body #pg-me .up-box{border-radius:14px}
+@media (max-width:600px){
+  /* preset: kartu lebih pendek supaya lebih banyak yang kelihatan */
+  html body .tp-cover{aspect-ratio:4/5}
+  html body .btn{min-height:40px}
+}
+html body #home .am-count{width:100%;order:3}
+html body #home :has(>.am-count){flex-wrap:wrap}

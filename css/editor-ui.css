@@ -1,0 +1,243 @@
+/* editor-ui.css (v1): desain ulang tombol editor 2D yang rapi dan minimalis: bilah atas, panel Media, kontrol preview, tab bawah.
+   Dimuat paling akhir (lihat js/mobile-pro.js > lastCss). Semua tombol punya ikon SVG, ukuran seragam, dan di HP/tablet tidak ada tombol yang terpotong
+   (bilah alat dan chip dibungkus ke baris berikutnya, bukan digeser). Hanya tampilan: ID, struktur, dan logika tidak berubah. */
+
+:root{
+  --eu-bg:#121317;--eu-line:#23252b;--eu-fill:#1b1d23;--eu-hover:#262932;--eu-text:#c3c8d2;--eu-dim:#7d8391;--eu-acc:#4da3ff;--eu-ink:#04111f;--eu-ok:#32d583;
+  --ic-home:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5'/%3E%3C/svg%3E");
+  --ic-undo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10a6 6 0 010 12h-3'/%3E%3C/svg%3E");
+  --ic-redo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14l5-5-5-5'/%3E%3Cpath d='M20 9H10a6 6 0 000 12h3'/%3E%3C/svg%3E");
+  --ic-help:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.6 9.4a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.2M12 17.2v.1'/%3E%3C/svg%3E");
+  --ic-keys:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='6' width='19' height='12' rx='2'/%3E%3Cpath d='M6.5 10h.01M10.5 10h.01M14.5 10h.01M17.5 10h.01M7.5 14h9'/%3E%3C/svg%3E");
+  --ic-more:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Ccircle cx='5' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='19' cy='12' r='1.8'/%3E%3C/svg%3E");
+  --ic-down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E");
+  --ic-play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M7 4.6v14.8a1 1 0 001.5.86l12-7.4a1 1 0 000-1.72l-12-7.4A1 1 0 007 4.6z'/%3E%3C/svg%3E");
+  --ic-pause:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Crect x='6' y='4.5' width='4.2' height='15' rx='1.2'/%3E%3Crect x='13.8' y='4.5' width='4.2' height='15' rx='1.2'/%3E%3C/svg%3E");
+  --ic-stop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3C/svg%3E");
+  --ic-loop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4'/%3E%3Cpath d='M3 11V9a3 3 0 013-3h15'/%3E%3Cpath d='M7 22l-4-4 4-4'/%3E%3Cpath d='M21 13v2a3 3 0 01-3 3H3'/%3E%3C/svg%3E");
+  --ic-full:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E");
+  --ic-vol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h4l5 4V6l-5 4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 010 7'/%3E%3C/svg%3E");
+  --ic-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+
+/* pembuat ikon bersama: elemen kecil dari mask SVG, warnanya mengikuti color tombol */
+html[data-device] body #editor :is(#btn-back,#btn-undo,#btn-redo,#btn-help,#btn-keys,#btn-export,#btn-import,#pv-play,#pv-stop,#pv-loop,#pv-full,.top .hx-btn)::before{
+  content:"";display:block;flex:none;width:var(--eu-s,18px);height:var(--eu-s,18px);background:currentColor;
+  -webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;
+}
+html[data-device] body #editor #btn-back{--i:var(--ic-home)}
+html[data-device] body #editor #btn-undo{--i:var(--ic-undo)}
+html[data-device] body #editor #btn-redo{--i:var(--ic-redo)}
+html[data-device] body #editor #btn-help{--i:var(--ic-help)}
+html[data-device] body #editor #btn-keys{--i:var(--ic-keys)}
+html[data-device] body #editor .top .hx-btn{--i:var(--ic-more)}
+html[data-device] body #editor #btn-export{--i:var(--ic-down);--eu-s:16px}
+html[data-device] body #editor #btn-import{--i:var(--ic-plus);--eu-s:12px}
+html[data-device] body #editor #pv-play{--i:var(--ic-play);--eu-s:16px}
+html[data-device] body #editor #pv-play[data-st="pause"]{--i:var(--ic-pause)}
+html[data-device] body #editor #pv-stop{--i:var(--ic-stop);--eu-s:14px}
+html[data-device] body #editor #pv-loop{--i:var(--ic-loop);--eu-s:17px}
+html[data-device] body #editor #pv-full{--i:var(--ic-full);--eu-s:17px}
+
+/* ================= BILAH ATAS (semua ukuran layar) ================= */
+html[data-device] body #editor>header.top{
+  display:flex!important;align-items:center;flex-wrap:nowrap;gap:4px;height:44px;min-height:44px;padding:0 8px;overflow:visible;
+  background:var(--eu-bg)!important;border:0;border-bottom:1px solid var(--eu-line);box-shadow:none;
+}
+html[data-device] body #editor>header.top>*{flex:none}
+html[data-device] body #editor header.top .btn{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:7px;height:32px;min-height:32px;min-width:32px;padding:0 9px;
+  border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--eu-text)!important;
+  font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;order:0;
+}
+html[data-device] body #editor header.top .btn:not(:disabled):hover{background:var(--eu-hover)!important;color:#fff!important}
+html[data-device] body #editor header.top .btn:not(:disabled):active{background:#2e323d!important}
+html[data-device] body #editor header.top .btn:disabled{opacity:.28!important}
+html[data-device] body #editor header.top :is(#btn-undo,#btn-redo,#btn-help,#btn-keys,.hx-btn,.pro-tg){width:32px;padding:0!important;font-size:0!important}
+html[data-device] body #editor header.top .hx-btn small{display:none}
+html[data-device] body #editor header.top .hx-btn.open{background:var(--eu-hover)!important;color:#fff!important}
+html[data-device] body #editor header.top #btn-back{font-size:12.5px!important}
+
+/* urutan: Beranda, Undo, Redo, nama, info, status simpan, panel, shortcut, bantuan, menu, Export */
+html[data-device] body #editor header.top #btn-back{order:0}
+html[data-device] body #editor header.top #btn-undo{order:1}
+html[data-device] body #editor header.top #btn-redo{order:2}
+html[data-device] body #editor header.top .name-input{order:3}
+html[data-device] body #editor header.top #project-meta{order:4}
+html[data-device] body #editor header.top #save-state{order:5}
+html[data-device] body #editor header.top #pro-tg-l{order:6}
+html[data-device] body #editor header.top #pro-tg-r{order:7}
+html[data-device] body #editor header.top #btn-keys{order:8}
+html[data-device] body #editor header.top #btn-help{order:9}
+html[data-device] body #editor header.top .hx-btn{order:10}
+html[data-device] body #editor header.top #btn-export{order:11}
+
+/* Export: tombol utama, datar */
+html[data-device] body #editor header.top #btn-export{
+  background:var(--eu-acc)!important;color:var(--eu-ink)!important;font-weight:700;padding:0 13px!important;margin-left:4px;
+}
+html[data-device] body #editor header.top #btn-export:not(:disabled):hover{background:#74b9ff!important;color:var(--eu-ink)!important}
+html[data-device] body #editor header.top #btn-export:not(:disabled):active{background:#3b8fe8!important}
+
+/* nama project */
+html[data-device] body #editor header.top .name-input{
+  flex:0 1 230px;min-width:70px;width:auto;max-width:none;height:30px;margin:0 6px;padding:0 10px;text-align:center;font-size:13px;font-weight:600;
+  background:#0c0d0f!important;border:1px solid var(--eu-line)!important;border-radius:8px!important;color:#eef0f4;
+}
+html[data-device] body #editor header.top .name-input:focus{outline:0;border-color:var(--eu-acc)!important;box-shadow:0 0 0 2px rgba(77,163,255,.22)}
+html[data-device] body #editor header.top #project-meta{display:block;flex:0 1 auto;margin:0 0 0 4px;font:500 10.5px ui-monospace,Menlo,Consolas,monospace;color:#5f6572;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* status simpan: pil kecil, ketuk untuk menyimpan sekarang */
+html[data-device] body #editor header.top #save-state{
+  display:inline-flex;align-items:center;gap:6px;height:24px;margin-left:auto;padding:0 10px;border-radius:12px;background:#1a1c21;
+  font-size:11px;font-weight:600;color:var(--eu-dim);cursor:pointer;width:auto;white-space:nowrap;
+}
+html[data-device] body #editor header.top #save-state::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--eu-ok);flex:none}
+html[data-device] body #editor header.top #save-state.dirty{color:#ffb454}
+html[data-device] body #editor header.top #save-state.dirty::before{background:#ffb454}
+html[data-device] body #editor header.top #save-state:hover{background:var(--eu-hover)}
+
+/* tombol lipat panel kiri/kanan (PC dan tablet lebar) */
+html[data-device=pc] body #editor header.top .pro-tg{width:32px;height:32px;display:inline-grid!important;place-items:center;color:#6f7582!important}
+html[data-device=pc] body #editor header.top .pro-tg.on{color:#c3c8d2!important}
+
+/* PC sempit / tablet landscape */
+@media (max-width:1180px){html[data-device] body #editor header.top #project-meta{display:none}html[data-device] body #editor header.top .name-input{flex-basis:190px}}
+
+/* kecil: hanya ikon pada Beranda */
+@media (max-width:699px){
+  html[data-device] body #editor header.top #btn-back{font-size:0!important;width:32px;padding:0!important}
+}
+/* HP: undo/redo ada di baris transport timeline, jadi header dilonggarkan; tombol lain tetap */
+@media (max-width:520px){
+  html[data-device] body #editor header.top :is(#btn-undo,#btn-redo){display:none!important}
+  html[data-device] body #editor header.top #save-state{font-size:0;width:24px;padding:0;justify-content:center;margin-left:auto}
+  html[data-device] body #editor header.top .name-input{margin:0 2px;flex:1 1 auto}
+  html[data-device] body #editor header.top #btn-export{padding:0 11px!important}
+}
+@media (min-width:521px) and (max-width:900px){
+  html[data-device=mobile] body #editor header.top :is(#btn-undo,#btn-redo){display:inline-flex!important}
+  html[data-device=mobile] body #editor header.top .name-input{flex:1 1 auto;max-width:360px;margin:0 auto}
+}
+
+/* ================= MENU "Lainnya" (dropdown di PC, lembar bawah di HP) ================= */
+@media (min-width:701px){
+  html body .hx-pan{border-radius:12px!important;animation:none!important;min-width:220px;padding:6px;gap:2px;box-shadow:0 14px 40px -10px rgba(0,0,0,.7)!important;background:#17181c;border:1px solid #2a2c33}
+  html body .hx-pan>.btn,html body .hx-pan>select{min-height:34px!important;height:34px;border-radius:8px!important;font-size:12.5px!important;font-weight:600;padding:0 10px;background:transparent!important;color:#d6dae4!important;border:0!important;box-shadow:none!important}
+  html body .hx-pan>.btn:hover{background:#262932!important;color:#fff!important}
+  html body .hx-pan>.btn.primary{background:var(--eu-acc)!important;color:var(--eu-ink)!important}
+  html body .hx-pan>label.mp-wide{min-height:34px;padding:0 10px;border-radius:8px;background:transparent}
+}
+
+/* ================= PANEL MEDIA: ramping dan minimalis ================= */
+html[data-device] body #editor #panel-media>.panel-head{height:32px;margin:-12px -12px 8px;padding:0 10px 0 12px}
+html[data-device] body #editor #panel-media>.panel-head h3{font-size:10.5px;letter-spacing:.1em}
+html[data-device] body #editor #btn-import{
+  display:inline-flex!important;align-items:center;gap:5px;height:22px;min-height:22px;padding:0 9px 0 7px!important;border:0!important;border-radius:6px!important;
+  font-size:11px!important;font-weight:600;line-height:1;background:rgba(77,163,255,.13)!important;color:#7cb8ff!important;box-shadow:inset 0 0 0 1px rgba(77,163,255,.32)!important;
+}
+html[data-device] body #editor #btn-import:not(:disabled):hover{background:rgba(77,163,255,.22)!important;color:#a6d0ff!important}
+html[data-device] body #editor #media-list .empty{
+  margin:6px 0 4px;padding:12px 10px;border:1px dashed #30333c;border-radius:8px;text-align:center;font-size:11.5px;line-height:1.55;color:#6f7582;
+}
+html[data-device] body #editor .media-item{padding:4px;gap:8px;margin-bottom:5px;border-radius:7px}
+html[data-device] body #editor .m-thumb{width:44px;height:30px;border-radius:4px}
+html[data-device] body #editor .m-info b{font-size:12px;font-weight:600}
+html[data-device] body #editor .m-info small{font-size:10.5px;color:#7d8391}
+html[data-device] body #editor .media-item .btn{height:22px;min-height:22px;padding:0 7px!important;font-size:11px!important;border-radius:6px!important}
+html[data-device] body #editor .curve-dock{margin-top:10px;padding-top:10px}
+html[data-device] body #editor .curve-dock h3{margin:0 0 6px}
+html[data-device] body #editor .curve-dock label{font-size:10.5px}
+html[data-device] body #editor .curve-dock select{height:28px;font-size:12px;padding:0 8px}
+html[data-device] body #editor .kf-hint{font-size:10.5px;line-height:1.45;margin:6px 0 0}
+
+/* ================= KONTROL PREVIEW ================= */
+html[data-device] body #editor .pv-controls{
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:5px 8px;background:#141519;border:1px solid var(--eu-line);border-radius:10px;
+}
+html[data-device] body #editor .pv-controls>.btn,html[data-device] body #editor .pv-controls>#pv-smooth,html[data-device] body #editor .pv-controls>#pv-loop{
+  display:inline-grid!important;place-items:center;width:32px;height:32px;min-height:32px;padding:0!important;border:0!important;border-radius:8px!important;
+  background:transparent!important;box-shadow:none!important;color:#b6bcc8!important;font-size:0!important;
+}
+html[data-device] body #editor .pv-controls>.btn:not(:disabled):hover{background:var(--eu-hover)!important;color:#fff!important}
+html[data-device] body #editor .pv-controls>#pv-play{width:36px;height:36px;border-radius:50%!important;background:var(--eu-acc)!important;color:var(--eu-ink)!important;margin-right:2px}
+html[data-device] body #editor .pv-controls>#pv-play:not(:disabled):hover{background:#74b9ff!important;color:var(--eu-ink)!important}
+html[data-device] body #editor .pv-controls #pv-smooth svg{width:17px;height:17px}
+html[data-device] body #editor .pv-controls #pv-smooth.on{color:#2ee06f!important;background:rgba(46,224,111,.12)!important}
+html[data-device] body #editor .pv-controls #pv-loop.on{color:var(--eu-acc)!important;background:rgba(77,163,255,.14)!important}
+html[data-device] body #editor .pv-controls #pv-time{
+  font:600 11.5px ui-monospace,Menlo,Consolas,monospace;color:#cfd3db;background:#0c0d0f;border:1px solid var(--eu-line);border-radius:6px;padding:5px 9px;margin-left:4px;white-space:nowrap;
+}
+html[data-device] body #editor .pv-controls .sp{flex:1 1 0;min-width:4px}
+html[data-device] body #editor .pv-controls label.meta{display:inline-flex;align-items:center;gap:6px;font-size:0;color:var(--eu-dim)}
+html[data-device] body #editor .pv-controls label.meta::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ic-vol) center/contain no-repeat;mask:var(--ic-vol) center/contain no-repeat}
+html[data-device] body #editor .pv-controls label.meta input[type=range]{width:68px;height:18px;margin:0;accent-color:var(--eu-acc)}
+html[data-device] body #editor .pv-controls select{height:30px;padding:0 8px;font-size:12px;font-weight:600;border-radius:8px;background:#0c0d0f;border:1px solid #2b2e36;color:#cfd3db}
+html[data-device] body #editor .pv-controls #pv-full{margin-left:2px}
+
+/* ================= HP DAN TABLET (<= 900px) ================= */
+/* strip preview: hanya Volume, Rasio, Layar penuh (Play/Waktu sudah ada di baris transport timeline) */
+html[data-device=mobile] body #editor .pv-controls{display:flex!important;flex:none;justify-content:space-between;padding:4px 10px;border:0;border-radius:0;border-top:1px solid #15171c;background:#0b0c0f;gap:8px}
+html[data-device=mobile] body #editor .pv-controls>:is(#pv-play,#pv-stop,#pv-smooth,#pv-loop,#pv-time,.sp){display:none!important}
+html[data-device=mobile] body #editor .pv-controls label.meta{flex:1 1 auto;max-width:210px}
+html[data-device=mobile] body #editor .pv-controls label.meta input[type=range]{flex:1;width:auto}
+html[data-device=mobile] body #editor .pv-controls select{height:32px;font-size:13px}
+html[data-device=mobile] body #editor .pv-controls #pv-full{width:36px;height:34px}
+
+/* baris transport: semua tombol muat satu baris */
+html[data-device=mobile] body #editor .tl-tr{padding:4px 8px;gap:4px;flex-wrap:nowrap;justify-content:space-between}
+html[data-device=mobile] body #editor .tl-tr .grp{gap:2px;min-width:0}
+html[data-device=mobile] body #editor .tl-tr .mid{gap:6px}
+html[data-device=mobile] body #editor .tl-tr button{width:34px;height:34px;flex:none}
+html[data-device=mobile] body #editor .tl-tr #tr-play{width:42px;height:42px;border-radius:50%}
+html[data-device=mobile] body #editor .tl-tr .time{min-width:0;padding:4px 8px;font-size:11px}
+
+/* chip alat cepat: dibungkus, tidak digeser */
+html[data-device=mobile] body #editor #am-qt{display:flex;flex-wrap:wrap;overflow:visible;gap:4px;padding:2px 8px 6px;justify-content:flex-start}
+html[data-device=mobile] body #editor #am-qt>button{flex:none;height:26px;min-height:26px;padding:0 9px;font-size:11px;border-radius:13px;white-space:nowrap}
+
+/* bilah alat bawah: dibungkus, ikon seragam */
+html[data-device=mobile] body #editor .tl-bar{flex-wrap:wrap!important;overflow:visible!important;justify-content:center;gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+html[data-device=mobile] body #editor .tl-bar>*{flex:none}
+html[data-device=mobile] body #editor .tl-bar>.btn,html[data-device=mobile] body #editor .tl-bar .btn.ic-btn{width:52px;min-width:0;height:46px;min-height:46px;padding:0!important;border-radius:10px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+html[data-device=mobile] body #editor .tl-bar .sp{display:none}
+@media (max-width:520px){
+  html[data-device=mobile] body #editor .tl-bar>.btn,html[data-device=mobile] body #editor .tl-bar .btn.ic-btn{width:42px;height:40px;min-height:40px}
+  html[data-device=mobile] body #editor .tl-bar .btn[data-lb]::after{display:none}
+}
+
+/* tab bawah: ramping */
+html[data-device=mobile] body #editor .mtabs{gap:2px;padding:3px 8px calc(3px + env(safe-area-inset-bottom,0px))}
+html[data-device=mobile] body #editor .mtabs button{height:32px;font-size:12px;border-radius:16px;letter-spacing:.01em}
+
+/* HP dan tablet potret memakai tab bawah, jadi tombol lipat panel dan shortcut keyboard tidak ditampilkan */
+html[data-device=mobile] body #editor header.top :is(.pro-tg,#btn-keys){display:none!important}
+
+/* Beranda: lebar mengikuti isi (ikon + teks), dan hanya ikon di layar kecil */
+html[data-device] body #editor header.top #btn-back{width:auto!important;min-width:32px;height:32px!important;border-radius:8px!important;padding:0 10px 0 8px!important}
+@media (max-width:699px){html[data-device] body #editor header.top #btn-back{width:32px!important;padding:0!important}}
+/* tablet potret: 15 tombol alat muat dua baris rapi tanpa sisa satu tombol sendirian */
+@media (min-width:521px) and (max-width:900px){
+  html[data-device=mobile] body #editor .tl-bar>.btn,html[data-device=mobile] body #editor .tl-bar .btn.ic-btn{width:48px}
+}
+
+/* tablet landscape / PC sempit: kontrol preview muat satu baris */
+@media (min-width:901px) and (max-width:1180px){
+  html[data-device=pc] body #editor .pv-controls{gap:2px;padding:5px 6px}
+  html[data-device=pc] body #editor .pv-controls>.btn,html[data-device=pc] body #editor .pv-controls>#pv-smooth,html[data-device=pc] body #editor .pv-controls>#pv-loop{width:30px;height:30px}
+  html[data-device=pc] body #editor .pv-controls>#pv-play{width:34px;height:34px}
+  html[data-device=pc] body #editor .pv-controls #pv-time{font-size:11px;padding:4px 6px;margin-left:2px}
+  html[data-device=pc] body #editor .pv-controls label.meta input[type=range]{width:44px}
+  html[data-device=pc] body #editor .pv-controls select{padding:0 4px;font-size:11.5px}
+}
+
+/* tombol lipat panel hanya untuk bilah atas; jangan pernah tampil di dalam menu Lainnya */
+html body .hx-pan .pro-tg{display:none!important}
+/* menu Lainnya hanya berisi tombol/pilihan/label; elemen lain (canvas, div, svg, kotak kosong) tidak boleh ikut tampil */
+html body .hx-pan>*:not(.btn):not(select):not(label){display:none!important}
+html body .hx-pan>.btn:empty{display:none!important}
+
+/* saat export presisi: matikan hal-hal yang membebani tampilan supaya halaman tetap bisa diketuk */
+html.exporting-now *,html.exporting-now *::before,html.exporting-now *::after{animation:none!important;transition:none!important}
+html.exporting-now dialog::backdrop,html.exporting-now .hx-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.exporting-now #editor .preview-wrap{visibility:hidden}

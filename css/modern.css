@@ -1,0 +1,141 @@
+/* MODERN + KENYAL + RINGAN (v24). Dimuat paling akhir (index.html + js/mobile-pro.js), jadi menimpa lapisan CSS lama.
+   Hanya tampilan: ID, struktur, dan logika tidak diubah.
+   Aturan emas anti-lag: yang dianimasikan HANYA transform dan opacity; tanpa backdrop-filter, tanpa blur besar,
+   tanpa bayangan yang beranimasi. Semua gerak dimatikan otomatis jika perangkat meminta "kurangi gerakan". */
+
+:root{
+  --spring:cubic-bezier(.34,1.56,.64,1);   /* membal halus (kenyal) */
+  --out:cubic-bezier(.22,1,.36,1);
+  --mp-r:16px;
+  --mp-grad:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#8a5cff));
+}
+
+/* ============ Semua perangkat: tombol kenyal ============ */
+button,.btn,select,summary,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{border-radius:12px;transition:transform .32s var(--spring),background-color .18s,border-color .18s,color .18s,opacity .18s;will-change:auto}
+.btn:not(:disabled):active{transform:scale(.92);transition-duration:.08s}
+.btn.primary{background:var(--mp-grad);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 6px 16px -8px var(--accent)}
+.btn.primary:not(:disabled):hover{filter:brightness(1.08)}
+dialog{border-radius:22px}
+dialog[open]{animation:mp-pop .34s var(--spring)}
+@keyframes mp-pop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(4,6,10,.72)}
+.dlg-actions .btn{border-radius:14px;min-height:44px}
+input,select,textarea{border-radius:12px}
+.toast{border-radius:14px}
+::-webkit-scrollbar{width:0;height:0}
+
+/* lembar menu dari bawah (Edit / Tambah / Lainnya) */
+.hx-pan{border-radius:24px 24px 0 0!important;animation:mp-sheet .36s var(--spring)!important;box-shadow:0 -18px 50px -20px #000!important}
+@keyframes mp-sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.hx-bg{backdrop-filter:none!important;background:rgba(0,0,0,.55)!important}
+.hx-pan>.btn,.hx-pan>select{border-radius:14px!important;min-height:46px!important;background:var(--panel2)}
+.hx-pan>.btn.primary{background:var(--mp-grad)}
+.hx-pan>label.mp-wide,.hx-pan>.mp-wide{grid-column:1/-1}
+.hx-pan>label.mp-wide{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 14px;min-height:46px;border-radius:14px;background:var(--panel2);color:var(--dim);font-size:13px}
+.hx-pan>label.mp-wide select{width:auto;min-width:96px;min-height:36px}
+.hx-pan>label.mp-wide input[type=range]{width:55%}
+
+/* ============ Beranda ============ */
+#home .card,#home .am-new,#home .hr-main,#home .project-card{border-radius:22px;transition:transform .34s var(--spring)}
+#home .card:active,#home .am-new:active{transform:scale(.96)}
+.hr-bar{border-radius:26px 26px 0 0}
+.hr-bar button{transition:transform .34s var(--spring),color .18s}
+.hr-bar button:active{transform:scale(.88)}
+#am-fab,.am-fab{transition:transform .34s var(--spring)}
+#am-fab:active,.am-fab:active{transform:scale(.86) rotate(90deg)}
+
+/* ============ EDITOR 2D, HP (lebar <= 900px): ala CapCut ============ */
+html[data-device=mobile] #editor{
+  background:#0b0c0f;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+}
+
+/* --- bilah atas: satu baris, ramping --- */
+html[data-device=mobile] #editor>header.top{
+  flex:none;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;height:52px;min-height:52px;
+  padding:0 10px;overflow:visible;background:#0b0c0f;border:0;
+}
+html[data-device=mobile] #editor>header.top>*{flex:none}
+html[data-device=mobile] #editor .top #btn-back{order:0}
+html[data-device=mobile] #editor .top .name-input{order:1}
+html[data-device=mobile] #editor .top #save-state{order:2}
+html[data-device=mobile] #editor .top .hx-btn{order:3}
+html[data-device=mobile] #editor .top #btn-export{order:4}
+html[data-device=mobile] #editor .top #btn-undo,
+html[data-device=mobile] #editor .top #btn-redo,
+html[data-device=mobile] #editor .top #btn-save,
+html[data-device=mobile] #editor .top #btn-preset-foto,
+html[data-device=mobile] #editor .top #btn-preset-save,
+html[data-device=mobile] #editor .top #btn-preset-open,
+html[data-device=mobile] #editor .top #btn-qr,
+html[data-device=mobile] #editor .top #project-meta,
+html[data-device=mobile] #editor .top .pro-tg,
+html[data-device=mobile] #editor .top #btn-keys{display:none!important}
+html[data-device=mobile] #editor .top #btn-back{
+  width:40px;height:40px;padding:0;border-radius:50%;font-size:0;background:#17191f;border:0;display:inline-grid;place-items:center;
+}
+html[data-device=mobile] #editor .top .name-input{
+  flex:1 1 auto;min-width:0;width:auto;height:38px;padding:0 12px;font-size:14px;font-weight:600;
+  background:transparent;border:1px solid transparent;text-overflow:ellipsis;
+}
+html[data-device=mobile] #editor .top .name-input:focus{background:#15171c;border-color:var(--accent)}
+html[data-device=mobile] #editor .top #save-state{
+  font-size:0;width:9px;height:9px;padding:0;border-radius:50%;background:#32d583;margin:0 2px;flex:none;
+}
+html[data-device=mobile] #editor .top #save-state.dirty{background:#ffb454}
+html[data-device=mobile] #editor .top .hx-btn{
+  width:40px;height:40px;padding:0;border-radius:50%;font-size:0;background:#17191f;border:0;display:inline-grid;place-items:center;
+}
+html[data-device=mobile] #editor .top .hx-btn small{display:none}
+html[data-device=mobile] #editor .top #btn-export{
+  height:38px;padding:0 16px;border-radius:19px;border:0;font-weight:700;color:#fff;background:var(--mp-grad);
+  box-shadow:0 8px 18px -10px var(--accent);
+}
+
+/* --- preview besar (ruang sisa terbanyak) --- */
+html[data-device=mobile] #editor .workspace{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:0;overflow:hidden}
+html[data-device=mobile] #editor #panel-preview{
+  flex:1 1 0;min-height:30dvh;padding:0;gap:0;background:#0b0c0f;border:0;display:flex;flex-direction:column;
+}
+html[data-device=mobile] #editor .preview-wrap{
+  flex:1 1 0;min-height:0;border:0;border-radius:0;background:#0b0c0f;box-shadow:none;overflow:hidden;contain:layout paint;
+}
+html[data-device=mobile] #editor .preview-wrap canvas{width:100%;height:100%;object-fit:contain}
+html[data-device=mobile] #editor .pv-controls{display:none!important}  /* dobel dengan kontrol di timeline; rasio, volume, layar penuh pindah ke menu ⋯ */
+
+/* --- timeline: tampilan tetap seperti sebelumnya, hanya tingginya dirapikan supaya preview lebih besar --- */
+html[data-device=mobile] #editor .timeline{flex:none;height:auto!important;display:flex;flex-direction:column}
+html[data-device=mobile] #editor #tl-scroll{flex:none;height:clamp(110px,22dvh,170px);min-height:0;overflow:auto}
+
+/* --- tab bawah --- */
+html[data-device=mobile] #editor .mtabs{
+  flex:none;display:flex;gap:4px;padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));background:#101216;border:0;
+}
+html[data-device=mobile] #editor .mtabs button{
+  flex:1;height:38px;padding:0;border:0;border-radius:19px;background:transparent;color:#8b93a3;font-size:13px;font-weight:600;
+  transition:transform .34s var(--spring),background-color .2s,color .2s;
+}
+html[data-device=mobile] #editor .mtabs button:active{transform:scale(.9)}
+html[data-device=mobile] #editor .mtabs button.on{background:color-mix(in srgb,var(--accent) 20%,#101216);color:var(--accent)}
+
+/* --- tab Media / Properti / Efek: panel lebih pendek supaya preview tetap besar --- */
+html[data-device=mobile] #editor[data-tab=media] #panel-media,
+html[data-device=mobile] #editor[data-tab=props] #panel-props,
+html[data-device=mobile] #editor[data-tab=efek] #panel-efek{flex:0 0 40dvh;height:40dvh;overflow:auto}
+html[data-device=mobile] #editor[data-tab=media] #panel-preview,
+html[data-device=mobile] #editor[data-tab=props] #panel-preview,
+html[data-device=mobile] #editor[data-tab=efek] #panel-preview{min-height:26dvh}
+
+/* ============ Hemat tenaga di HP ============ */
+html[data-device=mobile]{scroll-behavior:auto}
+html[data-device=mobile] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-device=mobile] #editor .clip *,html[data-device=mobile] #editor .tl-lane *{transition:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+html[data-device=mobile] #editor .top #btn-back{background:#17191f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7e9ee' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center/22px no-repeat}
+html[data-device=mobile] #editor .top .hx-btn{background:#17191f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e7e9ee'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E") center/22px no-repeat}
+.hx-pan select{color-scheme:dark;background:#0c0d0f;color:#e7e9ee;border:1px solid #2b2e36}

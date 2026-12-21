@@ -1,0 +1,9 @@
+/* tl-touch.css (v1): kontrol sentuh timeline.
+   - clip di HP: geser jari = scroll timeline; TAHAN sebentar lalu geser = pindahkan clip (js/timeline.js)
+   - handle trim (kiri / kanan) dan penanda keyframe langsung bisa diseret
+   - clip yang sedang diangkat diberi bayangan */
+html[data-input=touch] body #editor #tl-content .clip{touch-action:pan-x pan-y;-webkit-touch-callout:none}
+html[data-input=touch] body #editor #tl-content .clip .h,
+html[data-input=touch] body #editor #tl-content .clip .kfm{touch-action:none}
+html body #editor #tl-content .clip.lift{z-index:7;filter:brightness(1.18);box-shadow:0 0 0 2px #fff,0 8px 22px rgba(0,0,0,.65);transition:box-shadow .12s}
+html body #editor #tr-loop.on{color:var(--ae-play,#2fd37a);background:rgba(47,211,122,.16)}

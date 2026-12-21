@@ -1,0 +1,53 @@
+/* am-home.css (v1): beranda ala Alight Motion, lebih jelas: grid kartu bergambar, kotak project baru, pencarian, tombol + melayang. Hanya tampilan. */
+html body #home{--am-g:linear-gradient(135deg,#2ee06f,#1fa9c9)}
+html body #home .hr-go{display:none}
+html body #home .hr-hi{margin:6px 0 12px}
+html body #home .hr-hi h1{font-size:22px}
+html body #home .hr-hi p{margin-top:4px;font-size:13px}
+html body #home .home-head{padding:14px 18px 2px}
+html body #home .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+@media(min-width:620px){html body #home .project-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+
+/* pencarian + jumlah */
+#am-bar{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.am-search{flex:1;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:999px;background:#171c28;border:1px solid #262d3d;color:#9aa3b5}
+.am-search:focus-within{border-color:#2ee06f}
+.am-search svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.am-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e7e9ee;font:inherit;font-size:14px}
+.am-count{font-size:12px;color:#9aa3b5;white-space:nowrap}
+
+/* kotak project baru */
+.am-new{aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed #34405a;border-radius:18px;background:rgba(46,224,111,.04);color:#e7e9ee;cursor:pointer;transition:border-color .15s,transform .15s}
+.am-new:hover,.am-new:focus-visible{border-color:#2ee06f;outline:0}
+.am-new:active{transform:scale(.97)}
+.am-plus{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--am-g,linear-gradient(135deg,#2ee06f,#1fa9c9));color:#06231a}
+.am-plus svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+.am-new b{font-size:15px}
+.am-new small{font-size:11.5px;color:#9aa3b5;padding:0 10px}
+
+/* kartu proyek */
+html body #home .card{display:block;padding:0;border-radius:18px;background:#141821;border:1px solid #232a3a;overflow:hidden;position:relative}
+html body #home .card[hidden]{display:none}
+html body #home .card .thumb{position:relative;width:auto;height:auto;aspect-ratio:1/0.8;border-radius:0;display:grid;place-items:center;
+  background:radial-gradient(circle at 25% 20%,color-mix(in srgb,var(--g1,#7c5cff) 55%,#0b0d12),#0b0d12 75%)}
+html body #home .card .thumb i{background:linear-gradient(145deg,var(--g1,#7c5cff),var(--g2,#2ee0c8));border:0;color:rgba(255,255,255,.9);font-size:11px;font-weight:700;border-radius:8px;box-shadow:0 8px 22px -8px rgba(0,0,0,.7)}
+html body #home .card .card-body{padding:10px 12px 12px}
+html body #home .card .card-body b{font-size:14.5px}
+html body #home .card .card-body small{font-size:11.5px;margin-top:3px}
+html body #home .card .card-foot{margin-top:0}
+html body #home .card .card-foot>small{display:none}
+html body #home .card .thumb [data-del]{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(10,12,18,.62);border:0;color:#ff9a9a;font-size:0;backdrop-filter:blur(6px);cursor:pointer}
+html body #home .card .thumb [data-del] svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tombol + melayang */
+#am-fab{position:fixed;z-index:19;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2ee06f,#1fa9c9);color:#06231a;box-shadow:0 10px 26px -6px rgba(46,224,111,.6);cursor:pointer}
+#am-fab svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round}
+#am-fab:active{transform:scale(.94)}
+@media(min-width:900px){#am-fab{bottom:28px;right:28px}}
+html body #home .card .thumb [data-del]{box-sizing:border-box;width:32px;min-width:32px;max-width:32px;height:32px;min-height:32px;aspect-ratio:1;line-height:0;margin:0;border-radius:50%;flex:none}
+html body #home .card .thumb i{max-width:62%;max-height:62%}
+
+/* sampul project = foto / video pertama di timeline */
+html body #home .card .thumb .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+html body #home .card .thumb.has-cover i{position:absolute;left:8px;bottom:8px;max-width:none;max-height:none;width:auto!important;height:auto!important;padding:2px 7px;aspect-ratio:auto!important;background:rgba(10,12,18,.62)!important;border-radius:6px;font-size:10px;box-shadow:none}

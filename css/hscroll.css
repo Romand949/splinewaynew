@@ -1,0 +1,86 @@
+/* HP & tablet: bilah tombol tidak boleh dibungkus / bertumpuk. Satu baris, geser ke samping.
+   Dimuat paling akhir (dan mengalahkan css/mobile-fix.css yang dipasang lewat JS). Hanya tampilan. */
+@media (max-width:1180px),(pointer:coarse){
+  /* ===== Editor 2D ===== */
+  html[data-device]:not(#_) body #editor>header.top,
+  html[data-device]:not(#_) body #editor .top,
+  html[data-device]:not(#_) body #editor .tl-bar,
+  html[data-device]:not(#_) body #editor #am-qt,
+  html[data-device]:not(#_) body #editor .pv-controls,
+  html[data-device]:not(#_) body #editor .tl-tr{
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  html[data-device]:not(#_) body #editor>header.top::-webkit-scrollbar,
+  html[data-device]:not(#_) body #editor .top::-webkit-scrollbar,
+  html[data-device]:not(#_) body #editor .tl-bar::-webkit-scrollbar,
+  html[data-device]:not(#_) body #editor #am-qt::-webkit-scrollbar,
+  html[data-device]:not(#_) body #editor .pv-controls::-webkit-scrollbar,
+  html[data-device]:not(#_) body #editor .tl-tr::-webkit-scrollbar{display:none}
+  html[data-device]:not(#_) body #editor>header.top>*,
+  html[data-device]:not(#_) body #editor .tl-bar>*,
+  html[data-device]:not(#_) body #editor #am-qt>*,
+  html[data-device]:not(#_) body #editor .pv-controls>*,
+  html[data-device]:not(#_) body #editor .tl-tr>*{flex:none!important}
+  html[data-device]:not(#_) body #editor .tl-bar{justify-content:flex-start!important}
+  html[data-device]:not(#_) body #editor #am-qt{justify-content:flex-start}
+  html[data-device]:not(#_) body #editor .tl-bar select,html[data-device]:not(#_) body #editor .pv-controls select{flex:none}
+  html[data-device]:not(#_) body #editor header.top .name-input{width:auto!important;min-width:70px!important;max-width:none!important;flex:1 1 0!important;order:3}
+  html[data-device]:not(#_) body #editor header.top #project-meta{white-space:nowrap}
+
+  /* ===== Edit 3D ===== */
+  html[data-device]:not(#_) body #s3d .s3-top,
+  html[data-device]:not(#_) body #s3d .s3-ctl,
+  html[data-device]:not(#_) body #s3d .s3-tools,
+  html[data-device]:not(#_) body #s3d #s3x-tl .s3x-bar,
+  html[data-device]:not(#_) body #s3d .s3-chips,#s3-chips{
+    display:flex!important;flex-wrap:nowrap!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  html[data-device]:not(#_) body #s3d .s3-top::-webkit-scrollbar,
+  html[data-device]:not(#_) body #s3d .s3-ctl::-webkit-scrollbar,
+  html[data-device]:not(#_) body #s3d .s3-tools::-webkit-scrollbar,
+  html[data-device]:not(#_) body #s3d #s3x-tl .s3x-bar::-webkit-scrollbar,
+  html[data-device]:not(#_) body #s3d .s3-chips::-webkit-scrollbar{display:none}
+  html[data-device]:not(#_) body #s3d .s3-top>*,
+  html[data-device]:not(#_) body #s3d .s3-ctl>*,
+  html[data-device]:not(#_) body #s3d .s3-tools>*,
+  html[data-device]:not(#_) body #s3d #s3x-tl .s3x-bar>*,
+  html[data-device]:not(#_) body #s3d .s3-chips>*{flex:none!important;white-space:nowrap}
+  html[data-device]:not(#_) body #s3d .s3-top .name-input{order:3!important;flex:none!important;width:150px!important;min-width:120px}
+  html[data-device]:not(#_) body #s3d .s3-top .save-state,html[data-device]:not(#_) body #s3d .s3-top #s3-save{order:4!important;flex:none!important;white-space:nowrap!important}
+  html[data-device]:not(#_) body #s3d .s3-ctl>span[style*="flex"]{display:none}
+  html[data-device]:not(#_) body #s3d #s3-tlabel{order:0!important;flex:none!important;white-space:nowrap!important}
+
+  /* Tab / bilah sekunder lain yang juga bisa menumpuk */
+  .st-tabs,.s3tb{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  .st-tabs::-webkit-scrollbar,.s3tb::-webkit-scrollbar{display:none}
+  .st-tabs>*,.s3tb>*{flex:none}
+}
+
+/* ===== Cadangan ikon bilah atas editor (HP/tablet) =====
+   Ikon asli digambar dengan CSS mask dan latar tombol bisa ditimpa aturan lain, di sebagian WebView hasilnya tombol tak terlihat.
+   Di sini ikon dipasang sebagai gambar latar biasa (!important), mask dimatikan supaya tidak dobel. Hanya tampilan. */
+html[data-device=mobile]:not(#_) body #editor>header.top,
+html[data-device=mobile]:not(#_) body #editor>header.top :is(.btn,input){font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+html[data-device=mobile]:not(#_) body #editor>header.top :is(#btn-back,#btn-undo,#btn-redo,.hx-btn,#btn-help,#btn-export)::before{display:none!important}
+html[data-device=mobile]:not(#_) body #editor>header.top :is(#btn-back,.hx-btn){
+  display:inline-block!important;flex:none!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;
+  font-size:0!important;border-radius:50%!important;border:0!important;
+  background-color:#1d2028!important;background-repeat:no-repeat!important;background-position:center!important;background-size:20px 20px!important;
+}
+html[data-device=mobile]:not(#_) body #editor>header.top #btn-back{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7e9ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5'/%3E%3C/svg%3E")!important}
+html[data-device=mobile]:not(#_) body #editor>header.top #btn-undo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7e9ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10a6 6 0 010 12h-3'/%3E%3C/svg%3E")!important}
+html[data-device=mobile]:not(#_) body #editor>header.top #btn-redo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7e9ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14l5-5-5-5'/%3E%3Cpath d='M20 9H10a6 6 0 000 12h3'/%3E%3C/svg%3E")!important}
+html[data-device=mobile]:not(#_) body #editor>header.top #btn-help{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7e9ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.6 9.4a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.2M12 17.2v.1'/%3E%3C/svg%3E")!important}
+html[data-device=mobile]:not(#_) body #editor>header.top .hx-btn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e7e9ee'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E")!important}
+html[data-device=mobile]:not(#_) body #editor>header.top #btn-undo:disabled,
+html[data-device=mobile]:not(#_) body #editor>header.top #btn-redo:disabled{opacity:.35!important}
+html[data-device=mobile]:not(#_) body #editor>header.top #btn-export{
+  display:inline-flex!important;align-items:center;justify-content:center;height:38px!important;min-height:38px!important;padding:0 16px!important;border-radius:19px!important;
+  font-size:14px!important;font-weight:700!important;color:#04111f!important;background:#4da3ff!important;border:0!important;
+}
