@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SplineWay</title>
+<meta name="robots" content="noindex">
+<style>html,body{margin:0;min-height:100%;background:#000833}</style>
+<script src="js/brand.js?v=1"></script>
+<script src="js/qrdl.js?v=1"></script>
+<script src="js/captcha.js?v=2"></script>
+<script src="js/auth.js?v=9"></script>
+<script>
+/* Info rilis: menempelkan label TERBARU + tanggal & jam update (WIB) di bawah tombol unduh APK / EXE */
+(function(){
+  var data={},busy={};
+  var fmt=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  function lalu(t){var m=Math.max(0,Math.floor((Date.now()-t)/60000));return m<1?'baru saja':m<60?m+' menit lalu':m<1440?Math.floor(m/60)+' jam lalu':Math.floor(m/1440)+' hari lalu'}
+  function pasang(){
+    document.querySelectorAll('a[href*="/releases/download/"]').forEach(function(a){
+      var m=/github\.com\/([^\/]+\/[^\/]+)\/releases\/download\/([^\/]+)\/([^\/?#]+)/.exec(a.href);if(!m)return;
+      var key=m[2]+'/'+m[3];
+      if(data[key]){
+        if(a.nextElementSibling&&a.nextElementSibling.className==='rilis-info')return;
+        var p=document.createElement('p');p.className='rilis-info';
+        p.style.cssText='margin:6px 0 4px;text-align:center;font-size:12px;line-height:1.5;opacity:.85';
+        p.innerHTML='<b style="background:#22c55e;color:#052e12;border-radius:8px;padding:1px 8px;margin-right:6px">TERBARU</b>';
+        p.appendChild(document.createTextNode('Update '+fmt.format(data[key])+' WIB ('+lalu(data[key])+')'));
+        a.parentNode.insertBefore(p,a.nextSibling);
+      }else if(!busy[key]){
+        busy[key]=1;
+        fetch('https://api.github.com/repos/'+m[1]+'/releases/tags/'+m[2],{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+          var f=j&&j.assets&&j.assets.filter(function(x){return x.name===m[3]})[0];
+          if(f){data[key]=new Date(f.updated_at).getTime();pasang()}
+        }).catch(function(){});
+      }
+    });
+  }
+  new MutationObserver(pasang).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</head>
+<body></body>
+</html>
